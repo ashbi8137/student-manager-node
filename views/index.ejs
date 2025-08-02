@@ -5,20 +5,40 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h2>Add Student</h2>
-  <form action="/add" method="POST">
-    Name: <input type="text" name="name"><br>
-    Roll No: <input type="text" name="roll"><br>
-    Department: <input type="text" name="dept"><br>
-    Year: <input type="number" name="year"><br>
-    <button type="submit">Add</button>
-  </form>
+  <div class="container">
+    <h1>Student Manager</h1>
 
-  <h2>All Students</h2>
-  <ul>
-    <% students.forEach(student => { %>
-      <li><%= student.name %> | <%= student.roll_no %> | <%= student.department %></li>
-    <% }); %>
-  </ul>
+    <div class="form-card">
+      <h2>Add Student</h2>
+      <form action="/add" method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Roll No:</label>
+        <input type="text" name="roll" required>
+
+        <label>Department:</label>
+        <input type="text" name="dept" required>
+
+        <label>Year:</label>
+        <input type="number" name="year" required>
+
+        <button type="submit">Add Student</button>
+      </form>
+    </div>
+
+    <div class="list-card">
+      <h2>All Students</h2>
+      <ul>
+        <% students.forEach(student => { %>
+          <li>
+            <strong><%= student.name %></strong><br>
+            Roll No: <%= student.roll_no %><br>
+            Department: <%= student.department %>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+  </div>
 </body>
 </html>
