@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h2>Add Student</h2>
+  <form action="/add" method="POST">
+    Name: <input type="text" name="name"><br>
+    Roll No: <input type="text" name="roll"><br>
+    Department: <input type="text" name="dept"><br>
+    Year: <input type="number" name="year"><br>
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>All Students</h2>
+  <ul>
+    <% students.forEach(student => { %>
+      <li><%= student.name %> | <%= student.roll_no %> | <%= student.department %></li>
+    <% }); %>
+  </ul>
+</body>
+</html>
